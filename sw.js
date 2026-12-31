@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waei-cache-v3';
+const CACHE_NAME = 'waei-v99';
 const STATIC_ASSETS = [
   '/',
   '/LP.html',
