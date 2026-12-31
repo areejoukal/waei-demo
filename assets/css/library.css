@@ -203,3 +203,5 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     
+/* شعار وعي أبيض على الخلفيات الخضراء */
+img[alt*="Logo"],img[alt*="شعار"],img[alt="وعي"]{filter:brightness(0) invert(1)}

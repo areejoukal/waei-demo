@@ -309,3 +309,5 @@
             }
         }
     
+/* شعار وعي أبيض على الخلفيات الخضراء */
+img[alt*="Logo"],img[alt*="شعار"],img[alt="وعي"]{filter:brightness(0) invert(1)}

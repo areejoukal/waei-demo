@@ -154,3 +154,6 @@
     .picker-item { transition: all 0.2s ease-out; }
     .picker-item.active { font-size: 1.5rem; font-weight: 800; color: #2C4A4A; }
     #toast-container { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 200; }
+
+/* شعار وعي أبيض على الخلفيات الخضراء */
+img[alt*="Logo"],img[alt*="شعار"],img[alt="وعي"]{filter:brightness(0) invert(1)}

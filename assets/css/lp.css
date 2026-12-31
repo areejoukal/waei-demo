@@ -451,3 +451,5 @@
             background: rgba(167, 201, 125, 0.15);
         }
     
+/* شعار وعي أبيض على الخلفيات الخضراء */
+img[alt*="Logo"],img[alt*="شعار"],img[alt="وعي"]{filter:brightness(0) invert(1)}
