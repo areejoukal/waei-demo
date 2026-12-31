@@ -483,3 +483,5 @@ html,body{overflow-y:auto!important;height:auto;min-height:100dvh;padding:64px 1
 /* بطاقة كبيرة بعرض الشاشة */
 .glass-box{width:min(94vw,520px)!important;max-width:520px!important}
 .logo-container img,.glass-box>img{filter:brightness(0) invert(1)}
+
+img[alt="Logo"]{filter:brightness(0) invert(1)}
