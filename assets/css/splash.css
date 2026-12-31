@@ -1,0 +1,311 @@
+/* وعي — تنسيقات شاشة التعريف */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2C4A4A;
+            color: #d8e5e5;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2C4A4A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+        }
+
+        .logo-svg {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(172, 205, 204, 0.2));
+        }
+
+        @media (min-width: 480px) {
+            .logo-svg {
+                width: 280px;
+            }
+        }
+
+        .logo-path {
+            fill: none;
+            stroke: #accdcc;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #onboardingContent {
+            opacity: 0;
+            transition: opacity 1.2s ease-in;
+        }
+
+        .path-line {
+            fill: none;
+            stroke: rgba(172, 205, 204, 0.8);
+            stroke-width: 5;
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            stroke-linecap: round;
+        }
+
+        .side-path {
+            stroke: rgba(172, 205, 204, 0.25);
+            stroke-width: 2.5;
+        }
+
+        .svg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card-wrapper {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 16px;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 32px;
+            padding: 28px 20px 32px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+            margin: 0 auto;
+        }
+
+        @media (min-width: 480px) {
+            .glass-box {
+                padding: 40px 32px;
+                border-radius: 40px;
+                max-width: 480px;
+            }
+        }
+
+        .glass-box .logo-top {
+            width: 100px;
+            margin: -68px auto 16px;
+            position: relative;
+            z-index: 10;
+            display: block;
+        }
+
+        @media (min-width: 480px) {
+            .glass-box .logo-top {
+                width: 130px;
+                margin: -85px auto 24px;
+            }
+        }
+
+        .glass-box p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (min-width: 480px) {
+            .glass-box p {
+                font-size: 1.25rem;
+                margin-bottom: 32px;
+            }
+        }
+
+        .btn-main {
+            background: rgba(172, 205, 204, 0.15);
+            border: 1.5px solid rgba(172, 205, 204, 0.35);
+            color: #ffffff;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-family: 'Cairo', sans-serif;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        @media (min-width: 480px) {
+            .btn-main {
+                padding: 18px 60px;
+                font-size: 1.1rem;
+                max-width: 320px;
+            }
+        }
+
+        .btn-main:hover {
+            background: rgba(172, 205, 204, 0.3);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-main:active {
+            transform: scale(0.97);
+        }
+
+        .btn-skip {
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 16px;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            display: inline-block;
+        }
+
+        @media (min-width: 480px) {
+            .btn-skip {
+                margin-top: 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* تنسيق شريط التثبيت (PWA) */
+        #pwa-install-banner {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(44, 74, 74, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            z-index: 99999;
+            width: 92%;
+            max-width: 380px;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (min-width: 480px) {
+            #pwa-install-banner {
+                padding: 16px 24px;
+                max-width: 420px;
+                bottom: 24px;
+            }
+        }
+
+        #pwa-install-banner .banner-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        #pwa-install-banner .banner-inner img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        #pwa-install-banner .banner-text {
+            text-align: right;
+        }
+
+        #pwa-install-banner .banner-text p:first-child {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            margin: 0;
+        }
+
+        #pwa-install-banner .banner-text p:last-child {
+            font-size: 0.75rem;
+            color: #92B775;
+            margin: 0;
+        }
+
+        #pwa-install-banner .banner-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        #pwa-install-banner .banner-actions .install-btn {
+            background: #92B775;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            flex: 1;
+            transition: 0.2s;
+        }
+
+        #pwa-install-banner .banner-actions .install-btn:active {
+            transform: scale(0.96);
+        }
+
+        #pwa-install-banner .banner-actions .skip-btn {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        #pwa-install-banner .banner-actions .skip-btn:active {
+            opacity: 0.4;
+        }
+
+        @media (min-width: 480px) {
+            #pwa-install-banner .banner-actions .install-btn {
+                padding: 10px 30px;
+                font-size: 1rem;
+            }
+            #pwa-install-banner .banner-actions .skip-btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+        }
+    

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#24A4A">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="واعي">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png">
+    <link rel="shortcut icon" href="icons/icon-72x72.png">
+
+<title>وعي - تسجيل الدخول</title>
+<script src="tailwind.js"></script>
+<link rel="stylesheet" href="ext/fonts.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+<link rel="stylesheet" href="assets/css/login.css"></head>
+<body>
+<div class="glass-box"><div class="absolute -top-[60px] left-1/2 transform -translate-x-1/2">
+<img alt="Logo" class="w-[120px] h-auto object-contain" src="icons/icon-512x512.png"/>
+</div>
+<h2 class="text-2xl font-bold mb-6">تسجيل الدخول</h2>
+<form>
+<input class="input-field" id="email" placeholder="البريد الإلكتروني" type="email"/>
+<div class="password-wrapper">
+<input class="input-field" id="password" placeholder="كلمة المرور" type="password"/>
+<button class="toggle-password" onclick="togglePassword('password')" type="button">
+<i class="fa-regular fa-eye"></i>
+</button>
+</div>
+<div class="remember-me">
+<label class="checkbox-label">
+<input id="remember_me" type="checkbox"/>
+<span>تذكرني</span>
+</label>
+<a class="forgot-password" href="forgot-password.html">نسيت كلمة المرور؟</a>
+</div>
+<button class="btn-main mb-6" type="submit">دخول</button>
+</form>
+<p class="text-sm opacity-60 mb-4">أو سجل الدخول عبر</p>
+<div class="flex justify-center gap-4">
+
+<div class="social-btn" onclick="socialLogin('google')">G</div>
+
+</div>
+<p class="mt-6 text-sm opacity-70">ليس لديك حساب؟ <a class="underline text-white" href="Register.html">سجل الآن</a></p>
+</div>
+<script>
+const API_URL = 'http://localhost:8000/api';
+
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const icon = document.querySelector(`#${inputId} + .toggle-password i`);
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+    }
+}
+
+document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const submitBtn = document.querySelector('.btn-main');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'جاري الدخول...';
+    submitBtn.disabled = true;
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const remember_me = document.getElementById('remember_me').checked;
+    
+    try {
+        const response = await fetch(`${API_URL}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, remember_me })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+            localStorage.setItem('auth_token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+            alert('✓ تم تسجيل الدخول بنجاح');
+            window.location.href = 'Dashboard.html';
+        } else {
+            if (data.error_code === 'EMAIL_NOT_VERIFIED') {
+                const userChoice = confirm(
+                    'لم يتم تفعيل حسابك بعد!\n\n' +
+                    'تم إرسال رابط التفعيل إلى بريدك الإلكتروني:\n' +
+                    email + '\n\n' +
+                    'لتفعيل حسابك:\n' +
+                    'افتح بريدك الإلكتروني\n' +
+                    'ابحث عن رسالة من "وعي"\n' +
+                    'اضغط على رابط التفعيل\n\n' +
+                    'هل تريد إعادة إرسال رابط التفعيل؟'
+                );
+                
+                if (userChoice) {
+                    try {
+                        const resendResponse = await fetch(`${API_URL}/email/verification-notification`, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${localStorage.getItem('auth_token') || ''}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ email })
+                        });
+                        
+                        const resendData = await resendResponse.json();
+                        
+                        if (resendResponse.ok && resendData.success) {
+                            alert('✓ ' + resendData.message);
+                        } else {
+                            alert('حدث خطأ: ' + (resendData.message || 'لم نتمكن من إعادة إرسال الرابط'));
+                        }
+                    } catch (error) {
+                        alert('خطأ في الاتصال بالخادم');
+                    }
+                }
+            } else {
+                alert('' + (data.message || 'فشل تسجيل الدخول'));
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('خطأ في الاتصال بالخادم');
+    } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+async function socialLogin(provider) {
+    try {
+        const response = await fetch(`${API_URL}/auth/${provider}/redirect`);
+        const data = await response.json();
+        
+        if (data.success && data.redirect_url) {
+            const width = 500;
+            const height = 600;
+            const left = (screen.width - width) / 2;
+            const top = (screen.height - height) / 2;
+            
+            const popup = window.open(
+                data.redirect_url,
+                'social-login',
+                `width=${width},height=${height},left=${left},top=${top}`
+            );
+            
+            window.addEventListener('message', async (event) => {
+                if (event.data && event.data.type === 'social-login-success') {
+                    const userData = event.data.user;
+                    
+                    if (!userData.profile_image_url && userData.avatar) {
+                        userData.profile_image_url = userData.avatar;
+                    }
+                    
+                    localStorage.setItem('auth_token', event.data.token);
+                    const userWithImage = {
+                        ...userData,
+                        profile_image: userData.avatar || userData.picture || userData.profile_image_url,
+                        profile_image_url: userData.avatar || userData.picture || userData.profile_image_url
+                    };
+                    localStorage.setItem('user', JSON.stringify(userWithImage));
+                    
+                    
+                    alert('✓ تم تسجيل الدخول بنجاح عبر ' + provider);
+                    window.location.href = 'Dashboard.html';
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Social login error:', error);
+        alert('حدث خطأ في تسجيل الدخول عبر ' + provider);
+    }
+}
+</script>
+
+<div id="pwa-install-banner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#2C4A4A; color:white; padding:16px 24px; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.3); z-index:99999; width:90%; max-width:400px; text-align:center; font-family:'Cairo',sans-serif; direction:rtl;">
+    <div style="display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:8px;">
+        <img src="icons/icon-72x72.png" alt="واعي" style="width:40px; height:40px; border-radius:8px;">
+        <div style="text-align:right;">
+            <p style="font-weight:bold; font-size:14px; color:white; margin:0;">ثبّت تطبيق وعي</p>
+            <p style="font-size:11px; color:#92B775; margin:0;">استمتع بتجربة أسرع</p>
+        </div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:8px;">
+        <button onclick="installPWA()" style="background:#92B775; color:white; border:none; padding:10px 30px; border-radius:12px; font-weight:bold; font-size:14px; cursor:pointer; flex:1;">
+            تثبيت
+        </button>
+        <button onclick="closeInstallBanner()" style="background:transparent; color:white; border:1px solid rgba(255,255,255,0.2); padding:10px 20px; border-radius:12px; font-size:13px; cursor:pointer; opacity:0.7;">
+            تخطي
+        </button>
+    </div>
+</div>
+
+<script>
+    let deferredPrompt = null;
+    let installBannerShown = false;
+
+    window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (!installBannerShown) {
+            document.getElementById('pwa-install-banner').style.display = 'block';
+            installBannerShown = true;
+        }
+    });
+    
+    // Close the PWA installation bar
+    function closeInstallBanner() {
+        document.getElementById('pwa-install-banner').style.display = 'none';
+        installBannerShown = false;
+    }
+    
+    // Install the application as a Progressive Web App (PWA)
+    async function installPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const result = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            closeInstallBanner();
+        }
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('sw.js');
+        });
+    }
+</script>
+
+</body>
+</html>

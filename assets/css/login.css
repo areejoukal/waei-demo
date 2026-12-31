@@ -1,0 +1,474 @@
+/* وعي — تنسيقات صفحة تسجيل الدخول */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        background-color: #2C4A4A;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+        color: white;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* إخفاء شريط التمرير */
+    body::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+    
+    body {
+        -ms-overflow-style: none !important;
+        scrollbar-width: none !important;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea, label, a, li {
+        font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+
+    .center-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 16px;
+        flex: 1;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .glass-box {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 36px;
+        padding: 55px 24px 32px;
+        width: 92%;
+        max-width: 400px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        overflow: visible;
+        margin: 0 auto;
+    }
+
+    @media (min-width: 480px) {
+        .glass-box {
+            padding: 70px 36px 36px;
+            border-radius: 44px;
+            max-width: 420px;
+        }
+    }
+
+    .logo-container {
+        position: absolute;
+        top: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        z-index: 20;
+    }
+
+    @media (min-width: 480px) {
+        .logo-container {
+            top: -60px;
+            width: 120px;
+        }
+    }
+
+    .logo-container img {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+        display: block;
+        border-radius: 50%;
+        background: #2C4A4A;
+        padding: 4px;
+    }
+
+    .glass-box h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #fff;
+        letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 480px) {
+        .glass-box h2 {
+            font-size: 1.75rem;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: white;
+        text-align: right;
+        outline: none;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+        box-sizing: border-box;
+    }
+
+    @media (min-width: 480px) {
+        .input-field {
+            padding: 16px 20px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+    }
+
+    .input-field:focus {
+        border-color: rgba(172, 205, 204, 0.5);
+        box-shadow: 0 0 0 3px rgba(172, 205, 204, 0.1);
+    }
+
+    .input-field::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 400;
+    }
+
+    .btn-main {
+        background: #ffffff;
+        color: #2C4A4A;
+        padding: 14px 20px;
+        border-radius: 18px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        width: 100%;
+        cursor: pointer;
+        border: none;
+        transition: 0.25s ease;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+        margin-top: 4px;
+        margin-bottom: 24px;
+    }
+
+    @media (min-width: 480px) {
+        .btn-main {
+            padding: 16px 24px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+        }
+    }
+
+    .btn-main:hover {
+        opacity: 0.92;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-main:active {
+        transform: scale(0.97);
+    }
+
+    .btn-main:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .password-wrapper .input-field {
+        padding-left: 48px;
+        margin-bottom: 14px;
+    }
+
+    @media (min-width: 480px) {
+        .password-wrapper .input-field {
+            padding-left: 52px;
+            margin-bottom: 16px;
+        }
+    }
+
+    .toggle-password {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 18px;
+        z-index: 10;
+        transition: 0.3s;
+        padding: 4px;
+    }
+
+    .toggle-password:hover {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (min-width: 480px) {
+        .toggle-password {
+            left: 18px;
+            font-size: 20px;
+        }
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding: 0 4px;
+    }
+
+    @media (min-width: 480px) {
+        .remember-me {
+            margin-bottom: 20px;
+        }
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+
+    @media (min-width: 480px) {
+        .checkbox-label {
+            font-size: 0.95rem;
+        }
+    }
+
+    .checkbox-label input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #accdcc;
+    }
+
+    .forgot-password {
+        text-align: right;
+        font-size: 0.85rem;
+        opacity: 0.7;
+        transition: 0.3s;
+        text-decoration: none;
+        color: white;
+    }
+
+    @media (min-width: 480px) {
+        .forgot-password {
+            font-size: 0.9rem;
+        }
+    }
+
+    .forgot-password:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    .social-text {
+        font-size: 0.9rem;
+        opacity: 0.6;
+        margin-bottom: 16px;
+    }
+
+    @media (min-width: 480px) {
+        .social-text {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+    }
+
+    .social-btn {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: white;
+    }
+
+    @media (min-width: 480px) {
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            font-size: 1.4rem;
+        }
+    }
+
+    .social-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .register-link {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+
+    @media (min-width: 480px) {
+        .register-link {
+            font-size: 0.95rem;
+            margin-top: 24px;
+        }
+    }
+
+    .register-link a {
+        color: #accdcc;
+        text-decoration: underline;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .register-link a:hover {
+        color: #ffffff;
+        opacity: 1;
+    }
+
+    /* تنسيق شريط التثبيت PWA */
+    #pwa-install-banner {
+        display: none;
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(44, 74, 74, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: white;
+        padding: 14px 18px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        z-index: 99999;
+        width: 92%;
+        max-width: 380px;
+        text-align: center;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+        direction: rtl;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 480px) {
+        #pwa-install-banner {
+            padding: 16px 24px;
+            max-width: 420px;
+            bottom: 24px;
+        }
+    }
+
+    #pwa-install-banner .banner-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 6px;
+    }
+
+    #pwa-install-banner .banner-inner img {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    #pwa-install-banner .banner-text {
+        text-align: right;
+    }
+
+    #pwa-install-banner .banner-text p:first-child {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: white;
+        margin: 0;
+    }
+
+    #pwa-install-banner .banner-text p:last-child {
+        font-size: 0.75rem;
+        color: #92B775;
+        margin: 0;
+    }
+
+    #pwa-install-banner .banner-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 6px;
+    }
+
+    #pwa-install-banner .banner-actions .install-btn {
+        background: #92B775;
+        color: white;
+        border: none;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        flex: 1;
+        transition: 0.2s;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+
+    #pwa-install-banner .banner-actions .install-btn:active {
+        transform: scale(0.96);
+    }
+
+    #pwa-install-banner .banner-actions .skip-btn {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 8px 16px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: 0.2s;
+        font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+
+    #pwa-install-banner .banner-actions .skip-btn:active {
+        opacity: 0.4;
+    }
+
+    @media (min-width: 480px) {
+        #pwa-install-banner .banner-actions .install-btn {
+            padding: 10px 30px;
+            font-size: 1rem;
+        }
+        #pwa-install-banner .banner-actions .skip-btn {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+        }
+    }
