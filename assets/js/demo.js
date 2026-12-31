@@ -14,8 +14,8 @@
     var u=String(url);
     if(u.indexOf('/api/')===-1 && u.indexOf('localhost:8000')===-1) return realFetch(url,opts);
     if(u.includes('/tasks')) return ok(tasks);
-    if(u.includes('/mood/weekly')){var levels=['good','great','okay','good','bad','great','good'];var week=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);week.push({date:d.toISOString().slice(0,10),mood_level:levels[6-i]});}return ok(week);}
-    if(u.includes('/mood')) return ok({mood_level:'good',date:today});
+    if(u.includes('/mood/weekly')){var levels=['good','great','okay','good','bad','great','good'];var week=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);week.push({date:d.toISOString().slice(0,10),mood_level:levels[6-i]});}var saved=localStorage.getItem('demo_mood_today');if(saved)week[6].mood_level=saved;return ok(week);}
+    if(u.includes('/mood')){try{var body=JSON.parse((opts&&opts.body)||'{}');if(body.mood_level)localStorage.setItem('demo_mood_today',body.mood_level);}catch(e){}return ok({mood_level:localStorage.getItem('demo_mood_today')||'good',date:today});}
     if(u.includes('/challenges/progress')) return ok([]);
     if(u.includes('/challenges')) return ok(challenges);
     if(u.includes('/calendar')) return ok(events);
