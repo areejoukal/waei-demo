@@ -446,3 +446,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, button, a, li, strong {
         font-size: 0.95rem;
     }
 }
+
+/* إنشاء حساب احترافي أكبر */
+html,body{overflow-y:auto!important;height:auto;min-height:100dvh;padding:64px 16px 32px}
+.glass-box{max-width:460px;width:100%;padding:64px 32px 36px;border-radius:36px}
+.logo-container{width:110px;top:-55px}
+.glass-box input,.glass-box select{font-size:16px!important;min-height:56px;padding:14px 18px!important;border-radius:16px!important}
+.glass-box button{font-size:17px!important;min-height:56px;border-radius:16px!important}
+.glass-box h1,.glass-box h2{font-size:30px!important}
+.glass-box label{font-size:15px!important}
