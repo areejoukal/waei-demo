@@ -472,3 +472,10 @@
             font-size: 0.95rem;
         }
     }
+
+/* تسجيل دخول احترافي أكبر */
+html,body{overflow-y:auto!important;height:auto;min-height:100dvh;padding:64px 16px 32px}
+.glass-box{max-width:460px;width:100%;padding:64px 32px 36px}
+.glass-box input{font-size:16px!important;min-height:56px;padding:14px 18px!important;border-radius:16px!important}
+.glass-box button{font-size:17px!important;min-height:56px;border-radius:16px!important}
+.glass-box h1,.glass-box h2{font-size:30px!important}
