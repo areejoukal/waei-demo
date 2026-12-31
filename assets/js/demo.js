@@ -14,7 +14,7 @@
     var u=String(url);
     if(u.indexOf('/api/')===-1 && u.indexOf('localhost:8000')===-1) return realFetch(url,opts);
     if(u.includes('/tasks')) return ok(tasks);
-    if(u.includes('/mood/weekly')) return ok([{day:'سبت',mood_level:'good'},{day:'أحد',mood_level:'great'},{day:'اثنين',mood_level:'okay'}]);
+    if(u.includes('/mood/weekly')){var levels=['good','great','okay','good','bad','great','good'];var week=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);week.push({date:d.toISOString().slice(0,10),mood_level:levels[6-i]});}return ok(week);}
     if(u.includes('/mood')) return ok({mood_level:'good',date:today});
     if(u.includes('/challenges/progress')) return ok([]);
     if(u.includes('/challenges')) return ok(challenges);
