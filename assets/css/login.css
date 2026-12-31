@@ -479,3 +479,7 @@ html,body{overflow-y:auto!important;height:auto;min-height:100dvh;padding:64px 1
 .glass-box input{font-size:16px!important;min-height:56px;padding:14px 18px!important;border-radius:16px!important}
 .glass-box button{font-size:17px!important;min-height:56px;border-radius:16px!important}
 .glass-box h1,.glass-box h2{font-size:30px!important}
+
+/* بطاقة كبيرة بعرض الشاشة */
+.glass-box{width:min(94vw,520px)!important;max-width:520px!important}
+.logo-container img,.glass-box>img{filter:brightness(0) invert(1)}
